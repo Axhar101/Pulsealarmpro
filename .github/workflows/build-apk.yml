@@ -12,7 +12,9 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Unzip project
-        run: unzip -o PulseAlarmPro-Android.zip
+        run: |
+          unzip -o PulseAlarmPro-Android.zip
+          sed -i 's/\\s/\\\\s/g' PulseAlarmPro-Android/app/src/main/java/com/pulsealarm/pro/AlarmRingActivity.kt
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
