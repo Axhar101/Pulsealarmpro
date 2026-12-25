@@ -1,4 +1,4 @@
-name: Build PulseAlarmPro APK
+name: Build PulseAlarm Neon Pro APK
 
 on:
   push:
@@ -12,9 +12,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Unzip project
-        run: |
-          unzip -o PulseAlarmPro-Android.zip
-          sed -i 's/\\s/\\\\s/g' PulseAlarmPro-Android/app/src/main/java/com/pulsealarm/pro/AlarmRingActivity.kt
+        run: unzip -o PulseAlarmNeonPro-Android.zip
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -28,11 +26,11 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build Debug APK
-        working-directory: PulseAlarmPro-Android
+        working-directory: PulseAlarmNeonPro-Android
         run: gradle assembleDebug --no-daemon
 
-      - name: Upload PulseAlarmPro APK
+      - name: Upload PulseAlarm Neon Pro APK
         uses: actions/upload-artifact@v4
         with:
-          name: PulseAlarmPro-APK
-          path: PulseAlarmPro-Android/app/build/outputs/apk/debug/app-debug.apk
+          name: PulseAlarmNeonPro-APK
+          path: PulseAlarmNeonPro-Android/app/build/outputs/apk/debug/app-debug.apk
